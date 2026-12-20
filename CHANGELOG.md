@@ -20,7 +20,8 @@
   component `BOUND_NOT_MEASURED` until authenticated per-component runtime
   evidence is defined. A delegation chain with constraints under a root that
   binds no Cedar bundle is `INVALID`. Vectors in Appendix D.3 and D.4;
-  ADR-0003 gains the labeled leaf. Existing `0.2` manifests are unchanged.
+  ADR-0003 gains the labeled leaf. A `0.3` manifest keeps the `0.2` COSE
+  envelope. Existing `0.2` manifests are unchanged.
   The reference SDK follows in a separate change. Proposed by
   @kironovlaziz-del; maintainer-carried by @imran-siddique on #563.
 

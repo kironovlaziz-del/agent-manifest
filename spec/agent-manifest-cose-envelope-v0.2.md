@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft, normative for manifest `version` `0.2` |
+| **Status** | Draft, normative for manifest `version` `0.2` and `0.3` <!-- CHANGED: ISSUE-563 - version 0.3 keeps this envelope --> |
 | **Date** | 2026-07-27 |
 | **Decision** | ADR-0011 |
 | **Tracking** | Issue #243, phase 1 of 5 |
@@ -98,7 +98,7 @@ A verifier MUST perform these steps in order and MUST fail closed at the first f
 
 1. Parse the CBOR. Reject anything that is not a tagged `COSE_Sign1` (18) or `COSE_Sign` (98).
 2. Read the protected header. Reject an absent or unexpected `typ`; reject an unknown `crit` entry; reject an absent `alg`.
-3. Extract the payload and parse it as JSON. Reject a `version` this verifier does not support, returning `INCOMPATIBLE_VERSION` (v0.1 section 2.4 semantics carried forward). Route a `0.1` payload to the v0.1 envelope rules; this document applies to `0.2`.
+3. Extract the payload and parse it as JSON. Reject a `version` this verifier does not support, returning `INCOMPATIBLE_VERSION` (v0.1 section 2.4 semantics carried forward). Route a `0.1` payload to the v0.1 envelope rules; this document applies to `0.2` and `0.3`.
 4. Check the signed `crypto_profile` in the payload against the `alg` in the protected header. Reject a signature weaker than the declared profile requires: a `post-quantum` profile with only Ed25519 (`-19`, or `-8` on an existing manifest) is a downgrade. A signature stronger than the profile requires is permitted. This is the v0.1 section 4.2 rule, retained because the profile is a claim about posture that the algorithm alone does not express.
 5. Verify the signature over the COSE `Sig_structure`. For `COSE_Sign`, verify every signature entry the governing policy requires.
 6. Return `UNVERIFIABLE`, not `MISMATCH`, if the algorithm is registered but this verifier cannot perform it. The verifier has established nothing about a manifest that may be entirely valid (v0.1 section 4.2, as amended).
